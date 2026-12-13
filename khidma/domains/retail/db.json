@@ -1,0 +1,282 @@
+{
+ "today": "2026-11-20",
+ "users": {
+  "U1": {
+   "user_id": "U1",
+   "name": "سارة العتيبي",
+   "phone": "0551234567"
+  },
+  "U2": {
+   "user_id": "U2",
+   "name": "خالد الشمري",
+   "phone": "0569876543"
+  },
+  "U3": {
+   "user_id": "U3",
+   "name": "منى عبدالرحمن",
+   "phone": "0501112233"
+  },
+  "U4": {
+   "user_id": "U4",
+   "name": "فهد القحطاني",
+   "phone": "0533334444"
+  },
+  "U5": {
+   "user_id": "U5",
+   "name": "أحمد سعيد",
+   "phone": "0544445555"
+  },
+  "U6": {
+   "user_id": "U6",
+   "name": "نورة الدوسري",
+   "phone": "0555556666"
+  },
+  "U7": {
+   "user_id": "U7",
+   "name": "ياسر حسن",
+   "phone": "0577778888"
+  }
+ },
+ "orders": {
+  "W1001": {
+   "user_id": "U1",
+   "status": "processing",
+   "payment": "card",
+   "delivered_date": null,
+   "address": {
+    "city": "الرياض",
+    "district": "الملقا",
+    "building_no": "2231"
+   },
+   "items": [
+    {
+     "item_id": "W1001-1",
+     "name": "هودي قطني",
+     "category": "clothing",
+     "price": 180,
+     "variant": "M",
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1001",
+   "total": 180
+  },
+  "W1002": {
+   "user_id": "U1",
+   "status": "delivered",
+   "payment": "card",
+   "delivered_date": "2026-11-12",
+   "address": {
+    "city": "الرياض",
+    "district": "الملقا",
+    "building_no": "2231"
+   },
+   "items": [
+    {
+     "item_id": "W1002-1",
+     "name": "سماعة رأس لاسلكية",
+     "category": "electronics",
+     "price": 350,
+     "variant": null,
+     "status": "ordered"
+    },
+    {
+     "item_id": "W1002-2",
+     "name": "عطر عود 100 مل",
+     "category": "perfume",
+     "price": 220,
+     "variant": null,
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1002",
+   "total": 570
+  },
+  "W1003": {
+   "user_id": "U2",
+   "status": "delivered",
+   "payment": "cod",
+   "delivered_date": "2026-10-20",
+   "address": {
+    "city": "حائل",
+    "district": "النقرة",
+    "building_no": "7810"
+   },
+   "items": [
+    {
+     "item_id": "W1003-1",
+     "name": "حذاء رياضي",
+     "category": "shoes",
+     "price": 260,
+     "variant": "43",
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1003",
+   "total": 260
+  },
+  "W1004": {
+   "user_id": "U2",
+   "status": "shipped",
+   "payment": "card",
+   "delivered_date": null,
+   "address": {
+    "city": "حائل",
+    "district": "النقرة",
+    "building_no": "7810"
+   },
+   "items": [
+    {
+     "item_id": "W1004-1",
+     "name": "غطاء جوال",
+     "category": "accessories",
+     "price": 60,
+     "variant": null,
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1004",
+   "total": 60
+  },
+  "W1005": {
+   "user_id": "U3",
+   "status": "delivered",
+   "payment": "cod",
+   "delivered_date": "2026-11-15",
+   "address": {
+    "city": "جدة",
+    "district": "الروضة",
+    "building_no": "4402"
+   },
+   "items": [
+    {
+     "item_id": "W1005-1",
+     "name": "فستان سهرة",
+     "category": "clothing",
+     "price": 300,
+     "variant": "S",
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1005",
+   "total": 300
+  },
+  "W1006": {
+   "user_id": "U4",
+   "status": "processing",
+   "payment": "tabby",
+   "delivered_date": null,
+   "address": {
+    "city": "الدمام",
+    "district": "الفيصلية",
+    "building_no": "1190"
+   },
+   "items": [
+    {
+     "item_id": "W1006-1",
+     "name": "حقيبة لابتوب",
+     "category": "accessories",
+     "price": 240,
+     "variant": null,
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1006",
+   "total": 240
+  },
+  "W1007": {
+   "user_id": "U5",
+   "status": "delivered",
+   "payment": "card",
+   "delivered_date": "2026-11-01",
+   "address": {
+    "city": "الرياض",
+    "district": "العليا",
+    "building_no": "5521"
+   },
+   "items": [
+    {
+     "item_id": "W1007-1",
+     "name": "قميص كتان",
+     "category": "clothing",
+     "price": 120,
+     "variant": "M",
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1007",
+   "total": 120
+  },
+  "W1008": {
+   "user_id": "U6",
+   "status": "delivered",
+   "payment": "card",
+   "delivered_date": "2026-11-18",
+   "address": {
+    "city": "الخبر",
+    "district": "الراكة",
+    "building_no": "3307"
+   },
+   "items": [
+    {
+     "item_id": "W1008-1",
+     "name": "ساعة ذكية",
+     "category": "electronics",
+     "price": 1200,
+     "variant": null,
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1008",
+   "total": 1200
+  },
+  "W1009": {
+   "user_id": "U7",
+   "status": "delivered",
+   "payment": "card",
+   "delivered_date": "2026-11-17",
+   "address": {
+    "city": "مكة",
+    "district": "العزيزية",
+    "building_no": "6604"
+   },
+   "items": [
+    {
+     "item_id": "W1009-1",
+     "name": "سماعات أذن",
+     "category": "electronics",
+     "price": 200,
+     "variant": null,
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1009",
+   "total": 200
+  },
+  "W1010": {
+   "user_id": "U6",
+   "status": "delivered",
+   "payment": "card",
+   "delivered_date": "2026-11-10",
+   "address": {
+    "city": "الخبر",
+    "district": "الراكة",
+    "building_no": "3307"
+   },
+   "items": [
+    {
+     "item_id": "W1010-1",
+     "name": "خلاط كهربائي",
+     "category": "appliances",
+     "price": 400,
+     "variant": null,
+     "status": "ordered"
+    }
+   ],
+   "order_id": "W1010",
+   "total": 400
+  }
+ },
+ "returns": [],
+ "exchanges": []
+}

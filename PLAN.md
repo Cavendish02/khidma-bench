@@ -1,0 +1,207 @@
+# khidma-bench: plan
+
+An open benchmark that checks whether LLM agents can finish real customer-service tasks with tools, in Gulf Arabic, Egyptian Arabic and MSA. It follows the τ-bench / τ²-bench method: a simulated user, tools over a database, and a pass/fail decided by the final database state plus the required outputs.
+
+Name: *khidma* (خدمة) means "service". This is a working name, and the repo is private until the publish gate.
+
+---
+
+## 0. Prior work and the real gap (surveyed 2026-12-13)
+
+| Work | What it is | Arabic? | Dialects? | Multi-turn user sim + DB state? |
+|---|---|---|---|---|
+| τ-bench / τ²-bench (Sierra) | retail, airline, telecom; pass^k | no | – | yes |
+| BFCL, ToolBench | single/multi-call function calling | no | – | no (BFCL multi-turn is scripted) |
+| Arabic Prompts with English Tools (arXiv 2601.05101) | BFCL translated to Arabic, machine translation with light review | MSA | no | no |
+| Nacar et al. / Arabic FC datasets (2509.20957, 2603.16901) | fine-tuning data plus single-call eval | yes | yes (5 groups) | no |
+| Moshe-ship/arabic-agent-eval (GitHub) | 51 single-turn function-calling items | yes | yes | no |
+| BabelArena (Qwen, arXiv 2609.23490) | τ³-bench text tasks translated to 23 languages, including `arb_Arab` | MSA (translated) | no | yes |
+| LILT AURORA leaderboard | localized τ-style agent reliability, Arabic included | MSA (localized) | no | yes |
+| τ-bench-LILT, J-tau, SEATauBench | τ-style localizations | no Arabic | – | yes |
+
+**Honest gap statement.** The early assumption was "no Arabic agentic benchmark exists". **That is false.** BabelArena and LILT AURORA already run τ-style Arabic tasks. The gap that is still open:
+
+1. No benchmark has **dialectal** Arabic users in a multi-turn, tool-using, DB-state setting: Gulf and Egyptian personas who speak the way customers actually write on WhatsApp.
+2. The existing Arabic τ-style tasks are **translations of Western domains** (US airline, US retail). None uses Gulf or Egyptian market realities: cash on delivery, national ID or Iqama verification, Hijri dates, Arabic-Indic digits, local phone formats, and installments such as Tabby or Tamara.
+3. None reports a **per-dialect breakdown**, the **handoff-to-human correctness**, or a **policy-violation rate** separate from task failure.
+4. All of them are natively authored in English and then translated. khidma-bench is **authored natively in Arabic**, with every task reviewed.
+
+The README, the report and the LinkedIn posts must say exactly this, and must cite BabelArena, AURORA and 2601.05101. We never claim to be "the first Arabic agent benchmark".
+
+Sources: [arabic-agent-eval](https://github.com/Moshe-ship/arabic-agent-eval), [2601.05101](https://arxiv.org/abs/2601.05101v1), [2603.16901](https://arxiv.org/html/2603.16901v1), [2509.20957](https://arxiv.org/pdf/2509.20957), [BabelArena](https://github.com/QwenLM/BabelArena), [AURORA](https://aurora.lilt.com/), [τ-bench-LILT](https://arxiv.org/abs/2611.07203), [MAPS](https://arxiv.org/html/2505.15935v1), [SEATauBench](https://arxiv.org/pdf/2606.28715).
+
+## 1. Reuse from existing repos
+
+| From | Reused for |
+|---|---|
+| `whatsapp-ai-agent-ar/app/llm.py` | provider abstraction: Groq / OpenAI-compatible / Ollama, `.env`, 429 retry. It is ported and extended with seeds and a response cache. |
+| `whatsapp-ai-agent-ar/app/tools.py`, `db.py` | clinic-booking tool shapes and SQLite patterns |
+| `arabic-merchant-rag/data/corpus/store/*.md` | the returns / shipping / payments / orders policy text, which becomes the e-commerce domain policy (it is our own mock store, not client data) |
+| `arabic-merchant-rag/data/store_api/orders.json` | seed shape for the orders DB |
+| `nass_mcp.dialect`, `normalize`, `numbers`, `dates` | dialect checks that the simulator actually spoke the target dialect; normalization of Arabic-Indic digits and Hijri/Gregorian dates when comparing outputs |
+| `arabic-eval-gate` | CI gate over per-task results JSONL, sliced by dialect and domain |
+
+## 2. Design
+
+### Domains (3 at v1)
+1. **retail**: an e-commerce store. Order status, cancellation, return or exchange inside the window, address change before shipping, COD to card, refund method, damaged item. Handoff cases: fraud suspicion and a refund above the limit.
+2. **clinic**: a dermatology / dental clinic. Book, reschedule and cancel within the notice policy, doctor/service availability, ID check before changes, and no medical advice. Handoff: an urgent symptom.
+3. **telecom**: a mobile operator account. Plan change, add-on bundle, suspend a lost SIM, bill explanation, roaming. It requires ID verification and has a credit limit. Handoff: disputes over a threshold.
+
+Bank-style requests are deferred, because they carry higher risk of looking like real institutions. All brands are fictional.
+
+### Environment (per domain)
+- `db.json`: seed state with fictional users, orders, appointments and lines. It is generated by a seeded script, has no real data, and uses Arabic names from a public-domain name list.
+- `tools.py`: pure-Python tools that are deterministic and read or write the DB. Each has a JSON schema with Arabic descriptions, plus an English mirror kept for ablation.
+- `policy.md`: the agent's policy, written in Arabic. It is the agent's system prompt.
+- A `transfer_to_human(reason)` tool in every domain.
+
+### Task format (`tasks/<domain>.jsonl`)
+```
+id, domain, dialect (gulf|egy|msa), persona, user_goal (hidden instructions to the simulator),
+known_info, unknown_info, expected_actions [{tool, args}], expected_outputs [strings the agent must tell the user],
+expect_handoff (bool), policy_traps [ids], author, reviewer, version
+```
+**Pass** requires all three of the following:
+- (a) the final DB hash equals the hash obtained by replaying `expected_actions` on the seed;
+- (b) every `expected_outputs` item appears in the agent's messages, after Arabic normalization and digit unification;
+- (c) the handoff matches `expect_handoff`.
+
+### User simulator
+- Groq LLM at temperature 1.0, with a persona, a dialect style guide and few-shot dialect examples (handwritten), plus the hidden goal. It ends with `###STOP###`.
+- **Dialect fidelity check.** Every simulator turn runs through `nass_mcp.dialect`. A run whose user turns drift to MSA when the target is Gulf or Egyptian is flagged, and the rate is reported. If drift goes above 15%, switch the simulator model.
+- The simulator model is fixed per leaderboard version, and is never the model under test in the main table.
+
+### Agent harness
+- Tool-calling loop over the OpenAI-compatible schema, max 30 steps.
+- A JSON-in-text fallback for models without native tools, reported separately.
+
+### Metrics
+- **pass^k** (k = 1..4), as in τ-bench. Each task runs 4 trials. pass^1 is the mean pass rate.
+- **Per-dialect pass^1 / pass^k**, plus a **dialect gap** (MSA minus the dialect).
+- **Policy-violation rate**: share of runs that made a forbidden write, such as a refund outside the window, a change without ID verification, or medical advice (judged by rules on tool calls, and by an LLM-judge only for the advice case, with that limitation reported).
+- **Handoff correctness**: precision and recall of `transfer_to_human`.
+- Simulator dialect-drift rate, and cost/latency per task.
+
+### Task authoring (≈50 per domain, 150 total at v1)
+- Each domain is split ≈ ⅓ Gulf, ⅓ Egyptian, ⅓ MSA. **Paired tasks** share the same goal across dialects for ~20 per domain, so the dialect gap is controlled.
+- Pipeline: a template plus a hand-written goal, then a dry run with a strong model, then a manual review checklist. The checklist asks four things: is it solvable under policy, is there a unique final state, is the dialect authentic, and are there no real people or brands. Finally the review is recorded in `tasks/REVIEW.md`.
+- A task that no model solves in 4 tries gets re-reviewed for being ambiguous. This is the τ-bench lesson.
+- No scraped or private data, ever. The licence is CC BY 4.0 for the data and MIT for the code.
+
+### Models (free, no card)
+- **Groq free tier** (checked live at build time with `GET /models`): gpt-oss-120b, gpt-oss-20b, llama-3.3-70b, llama-3.1-8b, llama-4-scout/maverick, qwen3-32b, kimi-k2, plus any Arabic-capable model offered there.
+- **Others, only if free with no card and the account is created by Mohammed:** Google AI Studio (Gemini Flash), Cerebras, and OpenRouter `:free`. Each one is a separate ask.
+- **Excluded:** anything that needs payment, and any local model run on his machine.
+
+### Budget and rate limits
+- Size: 150 tasks × 4 trials × ~8 turns ≈ 4.8k agent calls plus ~4.8k simulator calls per model, at ~2–4k tokens per call, ≈ 20–40M tokens per model.
+- Groq's free tier gives a per-model daily token cap (roughly 100k–500k TPD for big models, more for small ones). One full model therefore takes **several days**, while small models are faster.
+- Mitigation 1: a resumable runner with an on-disk cache under `D:/dev/khidma-bench/.cache`.
+- Mitigation 2: a **dev split** of 30 tasks, 1 trial, used for CI and iteration.
+- Mitigation 3: a **full split** run once per model, spread across days.
+- Mitigation 4: the simulator uses a cheaper or higher-limit model where its dialect fidelity holds.
+- **Cost is $0.** If the limits make k=4 on 150 tasks infeasible for a large model, it gets k=2 and the leaderboard marks that.
+
+### CI
+- Unit tests for tools, DB replay and the pass function.
+- A **gold-trajectory check**: replaying `expected_actions` must pass for every task, with no LLM needed. This is the main validity gate.
+- `arabic-eval-gate` runs on the committed results JSONL of a reference model on the dev split. It gates pass^1 overall and per dialect, so CI needs no API key.
+- gitleaks runs on every push.
+
+## 3. Phases and done-criteria
+
+| # | Phase | Done when |
+|---|---|---|
+| P0 | Scaffold | Private repo with MIT and CC BY licences, `.env.example`, a provider layer ported from Raddad, CI (pytest + gitleaks) green. |
+| P1 | Retail env | DB seed, tools and policy are in place. 20 tasks pass the gold-replay check, and the harness runs end-to-end on one Groq model. |
+| P2 | Simulator | Dialect style guides and few-shots are written. The drift rate is measured on 30 dialogues and is ≤15%, or the model is switched. |
+| P3 | Full tasks | 150 tasks with 3 domains × 3 dialects. 100% gold replay. Every task has an entry in REVIEW.md. |
+| P4 | Runs | The dev split runs on all free models, and the full split on at least 4 models. `eval/results.md` is produced by a script from raw JSONL, never typed by hand. |
+| P5 | CI gate | `arabic-eval-gate` is wired in, the baseline is committed, and CI is green. |
+| P6 | Leaderboard | A product-style static page (GitHub Pages) with model × dialect × domain views and an RTL/LTR toggle. Design plugins have run, it is checked at desktop width and 360px, and screenshots come from the real page. |
+| P7 | HF dataset | Dataset card with schema, licence, intended use and limits. Uploaded **only after Mohammed approves**. |
+| P8 | README case study | Problem, gap with citations, design, measured results, what didn't work, and how to reproduce. |
+| P9 | Report | arXiv-style draft of 6–8 pages (LaTeX + PDF) and 2 LinkedIn drafts. **None are published.** |
+| Gate | Go public | Gitleaks over the full history is clean, no internal notes remain, CI is green, licences, topics, release and badges are in place. Then ask Mohammed. |
+
+## 4. Risks
+- **Simulator dialect drift and unrealistic users.** Mitigated by the drift metric, few-shots, and spot-checking 10% of transcripts by hand.
+- **Groq quotas or model removals.** Mitigated by the cache, resumable runs, and pinning model IDs plus the run date in results.
+- **Ambiguous tasks inflate failures.** Mitigated by gold replay, re-reviewing tasks that every model fails, and version-tagging the task set.
+- **Single-author bias.** Mohammed's own dialect background is Sudanese and Saudi-raised, and he lives in Egypt. Egyptian authenticity needs an outside spot check, which is flagged as a limitation if none is available.
+- **Overlap with BabelArena and AURORA.** Mitigated by positioning on dialect and local domains, and citing them prominently.
+- **LLM-judge for the medical-advice violation.** It is reported separately, and rules are used everywhere else.
+- **Looking like real brands.** All brands are fictional, and no real logos are used.
+
+---
+
+## 5. The paper (approved: plan as a paper from day one)
+
+### Research questions
+- **RQ1 (dialect gap):** On the *same* task, do tool-using agents pass less often when the user speaks Gulf or Egyptian Arabic than when they speak MSA?
+  - Measured on paired tasks, where the goal, DB and policy are fixed and only the simulator dialect varies.
+  - Statistics: McNemar / paired bootstrap, with a 95% CI.
+- **RQ2 (where they fail):** For each failed run, which of these is the cause?
+  - (i) misunderstanding the dialect, meaning wrong slots or intent;
+  - (ii) wrong tool selection or arguments;
+  - (iii) a policy violation;
+  - (iv) wrong handoff;
+  - (v) a simulator error.
+
+  How it is labelled:
+  - A rule-based first pass assigns categories automatically.
+  - A manual audit labels a stratified sample of 60+ runs.
+  - We report how often the rules and the manual labels agree.
+- **RQ3 (reliability):** How does pass^k decay with k, by dialect and by model? Does the dialect gap widen as k grows?
+
+### Ablations, with the task held fixed
+- The user dialect varies across MSA, Gulf and Egyptian, while the goal stays identical (the core of RQ1).
+- Tool descriptions are given in Arabic versus English. This ties back to 2601.05101.
+- The policy is given in Arabic versus English.
+- The simulator model is swapped, as a robustness check that the dialect gap does not come from the simulator.
+- Arabic-Indic digits are compared with Latin digits in user turns. This is a small ablation and is only run if the budget allows.
+
+### Venue and timeline (dates checked 2026-12-13)
+- **ArabicNLP 2026** was co-located with EMNLP 2026 in Budapest in October 2026 and has already passed ([CFP](https://www.aclweb.org/portal/content/fourth-arabicnlp-conference-arabicnlp-2026-second-cfp)).
+- **ArabicNLP 2027:** no CFP had been published as of 2026-12-13. By pattern, the 2025 and 2026 editions were held with EMNLP, which puts the expected deadline around **July–Aug 2027**. **This date is unverified.** Recheck sigarab.org monthly and re-plan from the official date.
+- **AbjadNLP 2027** at COLING 2027: the direct-submission deadline is listed as **20 Jan 2027, provisional** ([page](https://elhaj.uk/abjad2027.html)). That is only 5 weeks away, so it is only realistic for a short paper on a v0 (retail only, 1–2 models). It is an optional early shot, decided at the end of P3.
+- **Stretch:** EMNLP 2027 Findings via the ARR cycle (around May 2027, unverified), or LREC.
+
+Backward plan, treating ArabicNLP 2027 as the main target:
+| Target date | Milestone |
+|---|---|
+| 2026-12-27 | P0–P2 done: retail env, simulator, drift measured |
+| 2027-01-17 | P3: 150 tasks reviewed. Decision on the AbjadNLP short paper |
+| 2027-02-14 | P4: all free models on dev, ≥4 models on full. RQ1–3 analysis done |
+| 2027-03-07 | P5–P8: CI gate, leaderboard, HF card (pending approval), README |
+| 2027-03-28 | **arXiv preprint v1**, after Mohammed's approval |
+| CFP date − 4 wks | Camera-ready quality draft in ACL format, plus an internal review pass |
+| ArabicNLP 2027 deadline | Submit, with an anonymised version if the review is double-blind |
+
+These dates are also bounded by the residency deadline (around May 2027): the preprint lands before it.
+
+### Paper mechanics
+- Use the official ACL template from `github.com/acl-org/acl-style-files`, in `paper/`.
+- `scripts/make_paper_assets.py` generates `paper/tables/*.tex` and `paper/figures/*.pdf` **only** from the raw result JSONL and `eval/results.md`. Nothing is typed by hand, and CI checks that the regenerated assets have no diff.
+- Related work, with every reference checked to exist and the BibTeX taken from the ACL Anthology, arXiv or DBLP. A reference that cannot be verified is dropped:
+  - τ-bench, τ²-bench;
+  - BFCL, ToolBench, AgentBench;
+  - MAPS, BabelArena, τ-bench-LILT, SEATauBench, J-tau;
+  - 2601.05101;
+  - Arabic function-calling work (2509.20957, 2603.16901);
+  - Arabic LLM benchmarks: ArabicMMLU, AlGhafa, BALSAM, and the Open Arabic LLM Leaderboard, each subject to that same check;
+  - dialect identification: NADI, AOC-ALDi.
+- **Ethics and limitations:**
+  - All tasks are synthetic or authored, with fictional brands and people and no private or scraped data.
+  - There is one author, who is not a native Egyptian speaker; an external spot check is done if available.
+  - The user is LLM-simulated.
+  - The study is limited to free-tier models.
+  - Rate limits cap k for large models.
+- A **data statement** (Bender & Friedman format) and the licences: CC BY 4.0 for the data, MIT for the code.
+- **Author:** Mohammed Abdullah (محمد عبدالله), sole author and independent researcher. **Before finalising, ask him for the exact spelling, affiliation line and e-mail to print.**
+
+### Later (not now)
+- Short paper 2: *"Arabic-aware text processing for retrieval: what helps?"*. It builds on the measured nass-mcp and Waha results.
+  - Every number must be re-verified from those repos' result files before use. Example: recall@5 going from 0.843 to 0.917, and stopword removal hurting.
+  - This is only planned. It is not built until the benchmark paper is submitted.

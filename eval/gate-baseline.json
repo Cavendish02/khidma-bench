@@ -1,0 +1,25 @@
+{
+  "n": 21,
+  "overall": {
+    "n": 21,
+    "exact": 0.8571
+  },
+  "slices": {
+    "dialect=egy": {
+      "n": 7,
+      "exact": 0.8571
+    },
+    "dialect=gulf": {
+      "n": 7,
+      "exact": 0.7143
+    },
+    "dialect=msa": {
+      "n": 7,
+      "exact": 1.0
+    },
+    "domain=retail": {
+      "n": 21,
+      "exact": 0.8571
+    }
+  }
+}
