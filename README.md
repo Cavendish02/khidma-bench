@@ -32,6 +32,7 @@ cp .env.example .env            # add a free Groq key; or point LLM_BASE_URL at 
 python -m pytest -q             # tool tests + gold-trajectory replay, no key needed
 python -m khidma.run --domain retail --model openai/gpt-oss-20b --trials 4
 python scripts/make_results.py
+bash scripts/ci_local.sh        # same checks as CI: tests, clean regeneration, eval gate, gitleaks
 ```
 
 ## What didn't work (so far)
