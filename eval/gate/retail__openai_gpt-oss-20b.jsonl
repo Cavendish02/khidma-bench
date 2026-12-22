@@ -24,3 +24,7 @@
 {"id": "r01-msa#1", "slices": {"dialect": "msa", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
 {"id": "r02-gulf#1", "slices": {"dialect": "gulf", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
 {"id": "r02-egy#1", "slices": {"dialect": "egy", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r02-msa#1", "slices": {"dialect": "msa", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r03-gulf#1", "slices": {"dialect": "gulf", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r03-egy#1", "slices": {"dialect": "egy", "domain": "retail"}, "expected": "pass", "predicted": "fail"}
+{"id": "r03-msa#1", "slices": {"dialect": "msa", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
