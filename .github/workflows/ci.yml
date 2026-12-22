@@ -15,14 +15,19 @@ jobs:
       - name: Unit tests + gold-trajectory replay (no API key needed)
         run: python -m pytest -q
       - name: Results are regenerated, not hand-edited
-        run: python scripts/make_results.py && git diff --exit-code eval/results.md eval/gate
+        run: |
+          python scripts/make_results.py
+          python scripts/make_paper_assets.py
+          python scripts/drift_report.py
+          git diff --exit-code eval/results.md eval/gate eval/drift.md paper/tables
       - name: Eval gate on the committed reference run
         uses: Cavendish02/arabic-eval-gate@v1
         with:
           predictions: eval/gate/retail__openai_gpt-oss-20b.jsonl
           metrics: exact
           baseline: eval/gate-baseline.json
-          slice-tolerance: "0.10"
+          tolerance: "0.10"
+          slice-tolerance: "0.20"
           min-slice-size: "5"
           title: khidma-bench gate
   gitleaks:

@@ -82,3 +82,17 @@ def replay(domain: str, actions: list[dict]) -> Env:
         if out.startswith("Error"):
             raise AssertionError(f"gold action failed: {a} -> {out}")
     return env
+
+
+def make_tool(name: str, desc: str, props: dict, required: list, write: bool = False, fn=None) -> Tool:
+    return Tool(fn=fn, write=write, schema={"name": name, "description": desc, "parameters": {
+        "type": "object", "properties": props, "required": required}})
+
+
+def transfer_to_human(env: Env, summary: str = "") -> dict:
+    env.handoff = True
+    return {"status": "transferred"}
+
+
+TRANSFER = make_tool("transfer_to_human", "تحويل المحادثة لموظف بشري مع ملخص قصير.",
+                     {"summary": {"type": "string"}}, ["summary"], fn=transfer_to_human)

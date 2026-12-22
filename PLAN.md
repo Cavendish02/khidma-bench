@@ -164,15 +164,15 @@ expect_handoff (bool), policy_traps [ids], author, reviewer, version
 
 ### Venue and timeline (dates checked 2026-12-13)
 - **ArabicNLP 2026** was co-located with EMNLP 2026 in Budapest in October 2026 and has already passed ([CFP](https://www.aclweb.org/portal/content/fourth-arabicnlp-conference-arabicnlp-2026-second-cfp)).
-- **ArabicNLP 2027:** no CFP had been published as of 2026-12-13. By pattern, the 2025 and 2026 editions were held with EMNLP, which puts the expected deadline around **July–Aug 2027**. **This date is unverified.** Recheck sigarab.org monthly and re-plan from the official date.
-- **AbjadNLP 2027** at COLING 2027: the direct-submission deadline is listed as **20 Jan 2027, provisional** ([page](https://elhaj.uk/abjad2027.html)). That is only 5 weeks away, so it is only realistic for a short paper on a v0 (retail only, 1–2 models). It is an optional early shot, decided at the end of P3.
+- **ArabicNLP 2027** (rechecked 2026-12-22 on the official site https://arabicnlp2027.sigarab.org/): the page exists and says "Colocated with EMNLP 2027", but **every date is TBD**, and the page limits and submission route are not published yet. Based on past editions held with EMNLP, the deadline is expected around **July–Aug 2027**. This is still an estimate: recheck monthly and re-plan from the official date.
+- **AbjadNLP 2027:** the page listed earlier (elhaj.uk/abjad2027.html) now returns 404, and its deadline (around 20 Jan 2027) is too close anyway. **Dropped.**
 - **Stretch:** EMNLP 2027 Findings via the ARR cycle (around May 2027, unverified), or LREC.
 
 Backward plan, treating ArabicNLP 2027 as the main target:
 | Target date | Milestone |
 |---|---|
 | 2026-12-27 | P0–P2 done: retail env, simulator, drift measured |
-| 2027-01-17 | P3: 150 tasks reviewed. Decision on the AbjadNLP short paper |
+| 2027-01-17 | P3: 150 tasks reviewed |
 | 2027-02-14 | P4: all free models on dev, ≥4 models on full. RQ1–3 analysis done |
 | 2027-03-07 | P5–P8: CI gate, leaderboard, HF card (pending approval), README |
 | 2027-03-28 | **arXiv preprint v1**, after Mohammed's approval |

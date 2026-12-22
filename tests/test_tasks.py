@@ -7,7 +7,7 @@ from khidma.env import Env, replay
 from khidma.normalize import contains
 
 ROOT = Path(__file__).resolve().parent.parent
-TASKS = [json.loads(x) for x in (ROOT / "tasks" / "retail.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+TASKS = [json.loads(x) for f in sorted((ROOT / "tasks").glob("*.jsonl")) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 @pytest.mark.parametrize("task", TASKS, ids=[t["id"] for t in TASKS])
@@ -18,6 +18,7 @@ def test_gold_replay_is_clean(task):
 
 def test_paired_tasks_share_goal():
     by_goal = {}
+    assert len(TASKS) >= 63
     for t in TASKS:
         by_goal.setdefault(t["goal_id"], set()).add(t["dialect"])
     assert all(v == {"gulf", "egy", "msa"} for v in by_goal.values())

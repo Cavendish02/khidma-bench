@@ -28,7 +28,12 @@ _load_dotenv()
 
 
 class LLMError(RuntimeError):
-    pass
+    """Infrastructure failure (network, quota). The run is recorded as an error and retried on resume."""
+
+
+class MalformedToolCall(RuntimeError):
+    """The model emitted a tool call the provider could not parse (Groq 400 tool_use_failed).
+    This is an agent failure, not an infrastructure error."""
 
 
 def _key() -> str:
@@ -65,20 +70,28 @@ def chat(model: str, messages: list[dict], tools: list[dict] | None = None,
         try:
             r = httpx.post(f"{_base()}/chat/completions", json=body, timeout=timeout,
                            headers={"Authorization": f"Bearer {_key()}"})
-        except httpx.HTTPError:
+        except httpx.HTTPError as e:
             if attempt == retries:
-                raise
+                raise LLMError(f"network: {e!r}") from e
             time.sleep(2 ** min(attempt, 5))
             continue
         if r.status_code in (429, 500, 502, 503) and attempt < retries:
-            wait = float(r.headers.get("retry-after") or 2 ** min(attempt, 6))
-            time.sleep(min(wait, 120))
+            try:
+                wait = float(r.headers.get("retry-after") or 2 ** min(attempt, 6))
+            except ValueError:
+                wait = 2 ** min(attempt, 6)
+            time.sleep(min(wait, 300))
             continue
         break
+    if r is not None and r.status_code == 400 and "tool_use_failed" in r.text:
+        raise MalformedToolCall(r.text[:300])
     if r is None or r.status_code != 200:
         raise LLMError(f"{r.status_code if r is not None else '?'}: {r.text[:400] if r is not None else ''}")
-    data = r.json()
-    msg = data["choices"][0]["message"]
+    try:
+        data = r.json()
+        msg = data["choices"][0]["message"]
+    except (ValueError, KeyError, IndexError) as e:
+        raise LLMError(f"bad response body: {r.text[:200]}") from e
     out = {"role": "assistant", "content": msg.get("content") or "",
            "tool_calls": msg.get("tool_calls") or [], "usage": data.get("usage", {})}
     cfile.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")

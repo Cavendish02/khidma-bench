@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 from khidma.env import Env, replay
-from khidma.llm import LLMError, chat
+from khidma.llm import LLMError, MalformedToolCall, chat
 from khidma.normalize import contains
 from khidma.simulator import STOP, UserSim
 
@@ -63,7 +63,7 @@ def run_task(task: dict, model: str, user_model: str, trial: int) -> dict:
     env = Env.load(task["domain"])
     user = UserSim(task, user_model, trial)
     messages = [{"role": "system", "content": env.policy}]
-    transcript, agent_texts, tokens, error = [], [], 0, None
+    transcript, agent_texts, tokens, error, malformed = [], [], 0, None, False
     t0 = time.time()
     try:
         utext = user.start()
@@ -84,8 +84,13 @@ def run_task(task: dict, model: str, user_model: str, trial: int) -> dict:
             if env.handoff or last:
                 break
             utext = user.reply(atext)
+    except MalformedToolCall:
+        env.violate("malformed_tool_call")  # counted as an agent failure
+        malformed = True
     except LLMError as e:
         error = str(e)
+    except Exception as e:  # never lose a whole run to one task: record and retry on resume
+        error = f"{type(e).__name__}: {e}"
 
     gold = replay(task["domain"], task["expected_actions"])
     said = "\n".join(agent_texts)
@@ -104,7 +109,7 @@ def run_task(task: dict, model: str, user_model: str, trial: int) -> dict:
     return {
         "id": task["id"], "domain": task["domain"], "dialect": task["dialect"], "goal_id": task["goal_id"],
         "model": model, "user_model": user_model, "trial": trial,
-        "passed": all(checks.values()) and error is None, "checks": checks,
+        "passed": all(checks.values()) and error is None and not malformed, "checks": checks,
         "violations": env.violations, "handoff": env.handoff, "expect_handoff": task.get("expect_handoff", False),
         "user_dialect_drift": drift, "agent_tokens": tokens, "user_tokens": user.usage,
         "seconds": round(time.time() - t0, 1), "error": error,
@@ -130,6 +135,7 @@ def main(argv=None) -> int:
             r = json.loads(line)
             if r["error"] is None:
                 done.add((r["id"], r["trial"]))
+    streak = 0
     for trial in range(a.trials):
         for t in tasks:
             if (t["id"], trial) in done:
@@ -137,6 +143,10 @@ def main(argv=None) -> int:
             r = run_task(t, a.model, a.user_model, trial)
             with out.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            streak = streak + 1 if r["error"] else 0
+            if streak >= 3:  # likely a daily quota: stop; rerun later to resume
+                print(f"stopping after 3 consecutive errors: {r['error'][:200]}", flush=True)
+                return 2
             flag = "PASS" if r["passed"] else "fail"
             print(f"{t['id']:<14} trial {trial} {flag} {r['checks']} viol={r['violations']} drift={r['user_dialect_drift']} err={bool(r['error'])}", flush=True)
     return 0

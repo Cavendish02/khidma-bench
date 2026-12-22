@@ -1,12 +1,4 @@
-"""Authored retail goals -> tasks/retail.jsonl. Each goal is emitted once per dialect
-(paired tasks: same goal, DB and policy; only the user's dialect changes)."""
-from __future__ import annotations
-
-import json
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-DIALECTS = ["gulf", "egy", "msa"]
+"""Authored retail goals (fictional store)."""
 IBAN = "SA4420000001234567891234"
 
 GOALS = [
@@ -71,17 +63,3 @@ GOALS = [
     },
 ]
 
-
-def main() -> None:
-    rows = []
-    for g in GOALS:
-        for d in DIALECTS:
-            rows.append({"id": f"{g['goal_id']}-{d}", "domain": "retail", "dialect": d, **g,
-                         "author": "mohammed", "reviewer": "pending", "version": "0.1"})
-    out = ROOT / "tasks" / "retail.jsonl"
-    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    print(f"{len(rows)} tasks -> {out}")
-
-
-if __name__ == "__main__":
-    main()

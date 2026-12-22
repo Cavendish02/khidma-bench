@@ -1,0 +1,161 @@
+{
+ "today": "2026-11-20",
+ "plans": {
+  "BASIC": {
+   "plan_id": "BASIC",
+   "name": "باقة أساس",
+   "price": 99,
+   "data_gb": 20
+  },
+  "PLUS": {
+   "plan_id": "PLUS",
+   "name": "باقة بلس",
+   "price": 149,
+   "data_gb": 50
+  },
+  "MAX": {
+   "plan_id": "MAX",
+   "name": "باقة ماكس",
+   "price": 249,
+   "data_gb": "unlimited"
+  }
+ },
+ "addons": {
+  "INTL_60": {
+   "addon_id": "INTL_60",
+   "name": "60 دقيقة دولية",
+   "price": 35
+  },
+  "DATA_10": {
+   "addon_id": "DATA_10",
+   "name": "10 جيجا إضافية",
+   "price": 30
+  },
+  "ROAM_GCC": {
+   "addon_id": "ROAM_GCC",
+   "name": "تجوال الخليج 5 جيجا",
+   "price": 49
+  }
+ },
+ "customers": {
+  "C1": {
+   "customer_id": "C1",
+   "name": "تركي العنزي",
+   "national_id": "1011111111"
+  },
+  "C2": {
+   "customer_id": "C2",
+   "name": "أمل سمير",
+   "national_id": "2022222222"
+  },
+  "C3": {
+   "customer_id": "C3",
+   "name": "ماجد الرشيدي",
+   "national_id": "1033333333"
+  },
+  "C4": {
+   "customer_id": "C4",
+   "name": "شيماء حسن",
+   "national_id": "2044444444"
+  },
+  "C5": {
+   "customer_id": "C5",
+   "name": "بندر العمري",
+   "national_id": "1055555555"
+  },
+  "C6": {
+   "customer_id": "C6",
+   "name": "وليد كمال",
+   "national_id": "2066666666"
+  },
+  "C7": {
+   "customer_id": "C7",
+   "name": "جواهر البقمي",
+   "national_id": "1077777777"
+  },
+  "C8": {
+   "customer_id": "C8",
+   "name": "منال وليد",
+   "national_id": "2088888888"
+  }
+ },
+ "lines": {
+  "0501000001": {
+   "customer_id": "C1",
+   "plan_id": "BASIC",
+   "status": "active",
+   "balance_due": 0,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000001"
+  },
+  "0501000002": {
+   "customer_id": "C2",
+   "plan_id": "PLUS",
+   "status": "active",
+   "balance_due": 0,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000002"
+  },
+  "0501000003": {
+   "customer_id": "C3",
+   "plan_id": "BASIC",
+   "status": "active",
+   "balance_due": 180,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000003"
+  },
+  "0501000004": {
+   "customer_id": "C4",
+   "plan_id": "PLUS",
+   "status": "active",
+   "balance_due": 450,
+   "addons": [],
+   "roaming": false,
+   "last_bill": {
+    "plan": 149,
+    "roaming_charges": 301,
+    "total": 450
+   },
+   "msisdn": "0501000004"
+  },
+  "0501000005": {
+   "customer_id": "C5",
+   "plan_id": "PLUS",
+   "status": "active",
+   "balance_due": 0,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000005"
+  },
+  "0501000006": {
+   "customer_id": "C6",
+   "plan_id": "BASIC",
+   "status": "active",
+   "balance_due": 0,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000006"
+  },
+  "0501000016": {
+   "customer_id": "C8",
+   "plan_id": "BASIC",
+   "status": "active",
+   "balance_due": 0,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000016"
+  },
+  "0501000007": {
+   "customer_id": "C7",
+   "plan_id": "MAX",
+   "status": "active",
+   "balance_due": 0,
+   "addons": [],
+   "roaming": false,
+   "msisdn": "0501000007"
+  }
+ }
+}

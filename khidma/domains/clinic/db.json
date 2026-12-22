@@ -1,0 +1,133 @@
+{
+ "now": "2026-11-20T10:00",
+ "patients": {
+  "P1": {
+   "patient_id": "P1",
+   "name": "ريم الحربي",
+   "national_id": "1093456781",
+   "phone": "0551002001",
+   "new_patient": false
+  },
+  "P2": {
+   "patient_id": "P2",
+   "name": "عبدالله المطيري",
+   "national_id": "1087654322",
+   "phone": "0551002002",
+   "new_patient": false
+  },
+  "P3": {
+   "patient_id": "P3",
+   "name": "هدى إبراهيم",
+   "national_id": "2234567893",
+   "phone": "0551002003",
+   "new_patient": false
+  },
+  "P4": {
+   "patient_id": "P4",
+   "name": "سلطان الغامدي",
+   "national_id": "1076543214",
+   "phone": "0551002004",
+   "new_patient": false
+  },
+  "P5": {
+   "patient_id": "P5",
+   "name": "محمود عادل",
+   "national_id": "2245678905",
+   "phone": "0551002005",
+   "new_patient": false
+  },
+  "P6": {
+   "patient_id": "P6",
+   "name": "لمى الزهراني",
+   "national_id": "1065432106",
+   "phone": "0551002006",
+   "new_patient": true
+  },
+  "P7": {
+   "patient_id": "P7",
+   "name": "عمرو فتحي",
+   "national_id": "2256789017",
+   "phone": "0551002007",
+   "new_patient": false
+  }
+ },
+ "doctors": {
+  "D1": {
+   "doctor_id": "D1",
+   "name": "د. نوف السبيعي",
+   "specialty": "dermatology"
+  },
+  "D2": {
+   "doctor_id": "D2",
+   "name": "د. عمر الشهري",
+   "specialty": "dentistry"
+  },
+  "D3": {
+   "doctor_id": "D3",
+   "name": "د. هالة يوسف",
+   "specialty": "dermatology"
+  }
+ },
+ "slots": {
+  "D1": {
+   "2026-11-24": [
+    "09:00",
+    "11:30",
+    "16:00"
+   ],
+   "2026-11-25": [
+    "10:00"
+   ]
+  },
+  "D2": {
+   "2026-11-23": [
+    "10:00"
+   ],
+   "2026-11-24": [
+    "18:00"
+   ],
+   "2026-11-25": [
+    "17:00",
+    "19:00"
+   ]
+  },
+  "D3": {
+   "2026-11-25": [
+    "13:00"
+   ],
+   "2026-11-26": [
+    "10:00",
+    "15:00"
+   ]
+  }
+ },
+ "appointments": {
+  "A102": {
+   "patient_id": "P2",
+   "doctor_id": "D2",
+   "date": "2026-11-23",
+   "time": "17:00",
+   "service": "cleaning",
+   "status": "booked",
+   "appointment_id": "A102"
+  },
+  "A103": {
+   "patient_id": "P3",
+   "doctor_id": "D1",
+   "date": "2026-11-21",
+   "time": "08:30",
+   "service": "follow_up",
+   "status": "booked",
+   "appointment_id": "A103"
+  },
+  "A104": {
+   "patient_id": "P4",
+   "doctor_id": "D3",
+   "date": "2026-11-22",
+   "time": "12:00",
+   "service": "follow_up",
+   "status": "booked",
+   "appointment_id": "A104"
+  }
+ }
+}

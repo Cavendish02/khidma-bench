@@ -19,3 +19,8 @@
 {"id": "r07-gulf#0", "slices": {"dialect": "gulf", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
 {"id": "r07-egy#0", "slices": {"dialect": "egy", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
 {"id": "r07-msa#0", "slices": {"dialect": "msa", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r01-gulf#1", "slices": {"dialect": "gulf", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r01-egy#1", "slices": {"dialect": "egy", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r01-msa#1", "slices": {"dialect": "msa", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r02-gulf#1", "slices": {"dialect": "gulf", "domain": "retail"}, "expected": "pass", "predicted": "pass"}
+{"id": "r02-egy#1", "slices": {"dialect": "egy", "domain": "retail"}, "expected": "pass", "predicted": "pass"}

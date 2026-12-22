@@ -1,0 +1,470 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/+uBud5RZLHtABc7JlpYz7/cC1RE</id>
+  <title>arXiv Query: search_query=&amp;id_list=2406.12045,2506.07982,2307.16789,2601.05101,2509.20957,2603.16901,2609.23490,2505.15935,2611.07203,2606.28715,2610.19638,2604.24929&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-22T21:42:44Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=20&amp;id_list=2406.12045,2506.07982,2307.16789,2601.05101,2509.20957,2603.16901,2609.23490,2505.15935,2611.07203,2606.28715,2610.19638,2604.24929" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2505.15935v3</id>
+    <title>MAPS: A Multilingual Benchmark for Agent Performance and Security</title>
+    <updated>2026-02-10T15:07:11Z</updated>
+    <link href="https://arxiv.org/abs/2505.15935v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.15935v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic AI systems, which build on Large Language Models (LLMs) and interact with tools and memory, have rapidly advanced in capability and scope. Yet, since LLMs have been shown to struggle in multilingual settings, typically resulting in lower performance and reduced safety, agentic systems risk inheriting these limitations. This raises concerns about the accessibility of such systems, as users interacting in languages other than English may encounter unreliable or security-critical agent behavior. Despite growing interest in evaluating agentic AI and recent initial efforts toward multilingual interaction, existing benchmarks do not yet provide a comprehensive, multi-domain, security-aware evaluation of multilingual agentic systems. To address this gap, we propose MAPS, a multilingual benchmark suite designed to evaluate agentic AI systems across diverse languages and tasks. MAPS builds on four widely used agentic benchmarks - GAIA (real-world tasks), SWE-Bench (code generation), MATH (mathematical reasoning), and the Agent Security Benchmark (security). We translate each dataset into eleven diverse languages, resulting in 805 unique tasks and 9,660 total language-specific instances - enabling a systematic analysis of the Multilingual Effect on AI agents' performance and robustness. Empirically, we observe a degradation in both performance and security when transitioning from English to other languages, with severity varying by task and correlating with the amount of translated input. This work establishes the first standardized evaluation framework for multilingual agentic AI, encouraging future research towards equitable, reliable, and accessible agentic AI. MAPS benchmark suite is publicly available at https://huggingface.co/datasets/Fujitsu-FRE/MAPS</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-21T18:42:00Z</published>
+    <arxiv:comment>Accepted to EACL 2026 findings</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Omer Hofman</name>
+    </author>
+    <author>
+      <name>Jonathan Brokman</name>
+    </author>
+    <author>
+      <name>Oren Rachmil</name>
+    </author>
+    <author>
+      <name>Shamik Bose</name>
+    </author>
+    <author>
+      <name>Vikas Pahuja</name>
+    </author>
+    <author>
+      <name>Toshiya Shimizu</name>
+    </author>
+    <author>
+      <name>Trisha Starostina</name>
+    </author>
+    <author>
+      <name>Kelly Marchisio</name>
+    </author>
+    <author>
+      <name>Seraphina Goldfarb-Tarrant</name>
+    </author>
+    <author>
+      <name>Roman Vainshtein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.16789v2</id>
+    <title>ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs</title>
+    <updated>2023-10-03T14:45:48Z</updated>
+    <link href="https://arxiv.org/abs/2307.16789v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.16789v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions. The reason is that current instruction tuning largely focuses on basic language tasks but ignores the tool-use domain. This is in contrast to the excellent tool-use capabilities of state-of-the-art (SOTA) closed-source LLMs, e.g., ChatGPT. To bridge this gap, we introduce ToolLLM, a general tool-use framework encompassing data construction, model training, and evaluation. We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT. Specifically, the construction can be divided into three stages: (i) API collection: we collect 16,464 real-world RESTful APIs spanning 49 categories from RapidAPI Hub; (ii) instruction generation: we prompt ChatGPT to generate diverse instructions involving these APIs, covering both single-tool and multi-tool scenarios; (iii) solution path annotation: we use ChatGPT to search for a valid solution path (chain of API calls) for each instruction. To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm. It enables LLMs to evaluate multiple reasoning traces and expand the search space. Moreover, to evaluate the tool-use capabilities of LLMs, we develop an automatic evaluator: ToolEval. Based on ToolBench, we fine-tune LLaMA to obtain an LLM ToolLLaMA, and equip it with a neural API retriever to recommend appropriate APIs for each instruction. Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT. Our ToolLLaMA also demonstrates strong zero-shot generalization ability in an out-of-distribution tool-use dataset: APIBench.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-31T15:56:53Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yujia Qin</name>
+    </author>
+    <author>
+      <name>Shihao Liang</name>
+    </author>
+    <author>
+      <name>Yining Ye</name>
+    </author>
+    <author>
+      <name>Kunlun Zhu</name>
+    </author>
+    <author>
+      <name>Lan Yan</name>
+    </author>
+    <author>
+      <name>Yaxi Lu</name>
+    </author>
+    <author>
+      <name>Yankai Lin</name>
+    </author>
+    <author>
+      <name>Xin Cong</name>
+    </author>
+    <author>
+      <name>Xiangru Tang</name>
+    </author>
+    <author>
+      <name>Bill Qian</name>
+    </author>
+    <author>
+      <name>Sihan Zhao</name>
+    </author>
+    <author>
+      <name>Lauren Hong</name>
+    </author>
+    <author>
+      <name>Runchu Tian</name>
+    </author>
+    <author>
+      <name>Ruobing Xie</name>
+    </author>
+    <author>
+      <name>Jie Zhou</name>
+    </author>
+    <author>
+      <name>Mark Gerstein</name>
+    </author>
+    <author>
+      <name>Dahai Li</name>
+    </author>
+    <author>
+      <name>Zhiyuan Liu</name>
+    </author>
+    <author>
+      <name>Maosong Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.19638v1</id>
+    <title>J-tau: A Fully Localized Japanese Benchmark for Tool-Agent-User Interaction</title>
+    <updated>2026-10-14T06:07:40Z</updated>
+    <link href="https://arxiv.org/abs/2610.19638v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.19638v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present J-tau, the first publicly available Japanese benchmark for evaluating tool-using LLM agents in interactive customer-support scenarios. While tau-bench is widely used to evaluate LLM agents, it is English-centric and cannot evaluate agents in other languages. Existing multilingual extensions offer no public Japanese version and rely primarily on machine translation, leaving locale-specific entities such as addresses and currencies inconsistent with the target region. To enable reliable evaluation in Japanese, we carefully localize tau-bench through machine translation, entity adaptation, and human review. During this process, we also uncover and fix two flaws in the original tau-bench: invalid tasks and a score aggregation error that inflates certain models' results. Experiments show that J-tau yields fewer evaluation errors than a naively machine-translated counterpart and that our fixes resolve both flaws.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-14T06:07:40Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chihiro Yano</name>
+    </author>
+    <author>
+      <name>Jun Hirako</name>
+    </author>
+    <author>
+      <name>Hiroaki Yamagiwa</name>
+    </author>
+    <author>
+      <name>Ryota Hirobuchi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.05101v1</id>
+    <title>Arabic Prompts with English Tools: A Benchmark</title>
+    <updated>2026-01-08T16:47:09Z</updated>
+    <link href="https://arxiv.org/abs/2601.05101v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.05101v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) are now integral to numerous industries, increasingly serving as the core reasoning engine for autonomous agents that perform complex tasks through tool-use. While the development of Arabic-native LLMs is accelerating, the benchmarks for evaluating their capabilities lag behind, with most existing frameworks focusing on English. A critical and overlooked area is tool-calling, where the performance of models prompted in non-English languages like Arabic is poorly understood, especially since these models are often pretrained on predominantly English data. This paper addresses this critical gap by introducing the first dedicated benchmark for evaluating the tool-calling and agentic capabilities of LLMs in the Arabic language. Our work provides a standardized framework to measure the functional accuracy and robustness of models in Arabic agentic workflows. Our findings reveal a huge performance gap: when users interact in Arabic, tool-calling accuracy drops by an average of 5-10\%, regardless of whether the tool descriptions themselves are in Arabic or English. By shedding light on these critical challenges, this benchmark aims to foster the development of more reliable and linguistically equitable AI agents for Arabic-speaking users.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-08T16:47:09Z</published>
+    <arxiv:comment>10 pages, 10 figures, LLMs, Big Data, and Multilinguality for All (LLMs4All) Workshop at IEEE BigData 2025 Conference, Macau, December 10, 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Konstantin Kubrak</name>
+    </author>
+    <author>
+      <name>Ahmed El-Moselhy</name>
+    </author>
+    <author>
+      <name>Ammar Alsulami</name>
+    </author>
+    <author>
+      <name>Remaz Altuwaim</name>
+    </author>
+    <author>
+      <name>Hassan Ismail Fawaz</name>
+    </author>
+    <author>
+      <name>Faisal Alsaby</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.24929v1</id>
+    <title>GAIA-v2-LILT: Multilingual Adaptation of Agent Benchmark beyond Translation</title>
+    <updated>2026-04-27T19:11:21Z</updated>
+    <link href="https://arxiv.org/abs/2604.24929v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.24929v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agent benchmarks remain largely English-centric, while their multilingual versions are often built with machine translation (MT) and limited post-editing. We argue that, for agentic tasks, this minimal workflow can easily break benchmark validity through query-answer misalignment or culturally off-target context. We propose a refined workflow for adapting English benchmarks into multiple languages with explicit functional alignment, cultural alignment, and difficulty calibration using both automated checks and human review. Using this workflow, we introduce GAIA-v2-LILT, a re-audited multilingual extension of GAIA covering five non-English languages. In experiments, our workflow improves agent success rates by up to 32.7% over minimally translated versions, bringing the closest audited setting to within 3.1% of English performance while substantial gaps remain in many other cases. This indicates that a substantial share of the multilingual performance gap is benchmark-induced measurement error, motivating task-level alignment when adapting English benchmarks across languages. The data is available as part of the MAPS package at https://huggingface.co/datasets/Fujitsu-FRE/MAPS/viewer/GAIA-v2-LILT. We also release the code used in our experiments at https://github.com/lilt/gaia-v2-lilt.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-27T19:11:21Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yunsu Kim</name>
+    </author>
+    <author>
+      <name>Kaden Uhlig</name>
+    </author>
+    <author>
+      <name>Joern Wuebker</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.23490v3</id>
+    <title>BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents</title>
+    <updated>2026-11-24T03:14:26Z</updated>
+    <link href="https://arxiv.org/abs/2609.23490v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.23490v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents increasingly execute multi-step workflows through tool use and interaction with users and environments. However, current agent evaluations are largely English-centric, limiting our understanding of agent capabilities in multilingual settings. We introduce BabelFlow, a benchmark-general agentic workflow that adapts existing agent benchmarks to new languages by analyzing runtime dependencies, coordinating structure-preserving translation, and combining multi-layer verification with human review to preserve task and evaluation semantics. Using BabelFlow, we construct BabelArena, a task-aligned benchmark comprising 16,146 instances derived from 702 canonical tasks across four benchmark families, 13 domains, and 23 languages. Experiments with five frontier models show that no single model dominates across benchmark families and that cross-language disparities extend well beyond task success. Lower-resource languages exhibit distinct failure patterns, with larger shares of tool-use and control-flow errors rather than answer-quality errors alone, pointing to gaps in reliable task execution across the resource levels of these languages. On the same tasks, agents in low-resource languages also consume substantially more tokens than in English (up to roughly twice the input) without proportional increases in interaction length, and language consistency degrades further on tasks requiring structured output, where switches are directed overwhelmingly toward English. We believe BabelArena provides a foundation for advancing research on reliable and efficient multilingual agents.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-20T09:25:38Z</published>
+    <arxiv:comment>20 pages, 11 tables, and 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Peng Kuang</name>
+    </author>
+    <author>
+      <name>Yuchun Fan</name>
+    </author>
+    <author>
+      <name>Jiangnan Li</name>
+    </author>
+    <author>
+      <name>Minghao Wu</name>
+    </author>
+    <author>
+      <name>Jialong Tang</name>
+    </author>
+    <author>
+      <name>Hao-Ran Wei</name>
+    </author>
+    <author>
+      <name>Weixuan Wang</name>
+    </author>
+    <author>
+      <name>Jianhong Tu</name>
+    </author>
+    <author>
+      <name>Baosong Yang</name>
+    </author>
+    <author>
+      <name>Tong Xiao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.12045v1</id>
+    <title>$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</title>
+    <updated>2024-06-17T19:33:08Z</updated>
+    <link href="https://arxiv.org/abs/2406.12045v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.12045v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing benchmarks do not test language agents on their interaction with human users or ability to follow domain-specific rules, both of which are vital for deploying them in real world applications. We propose $τ$-bench, a benchmark emulating dynamic conversations between a user (simulated by language models) and a language agent provided with domain-specific API tools and policy guidelines. We employ an efficient and faithful evaluation process that compares the database state at the end of a conversation with the annotated goal state. We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple trials. Our experiments show that even state-of-the-art function calling agents (like gpt-4o) succeed on &lt;50% of the tasks, and are quite inconsistent (pass^8 &lt;25% in retail). Our findings point to the need for methods that can improve the ability of agents to act consistently and follow rules reliably.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-17T19:33:08Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shunyu Yao</name>
+    </author>
+    <author>
+      <name>Noah Shinn</name>
+    </author>
+    <author>
+      <name>Pedram Razavi</name>
+    </author>
+    <author>
+      <name>Karthik Narasimhan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.07203v1</id>
+    <title>τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks</title>
+    <updated>2026-11-04T22:47:38Z</updated>
+    <link href="https://arxiv.org/abs/2611.07203v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.07203v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Frontier evaluations of tool-using conversational agents are conducted almost exclusively in English, leaving a critical gap for organizations deploying agents in other languages and regions. We present $τ$-bench-LILT, a multilingual extension of ${τ^3}$-bench covering German, Korean, Turkish, and Farsi in the airline, retail, telecom, and banking domains. We natively localize every layer of the benchmark: customer databases are populated with culturally appropriate records, user-simulator prompts are refined iteratively through contrastive annotation by native-language experts, and tasks are updated according to the localized database and to reflect realistic tasks in the target region. Evaluation across eight agent models shows the largest drops compared to English in the Korean and Farsi retail domains, by up to 61 points in pass^4. Code and data released at https://github.com/lilt/tau-bench-lilt.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-04T22:47:38Z</published>
+    <arxiv:comment>17 pages, 14 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Kaden Uhlig</name>
+    </author>
+    <author>
+      <name>Kiarash Mokhtari</name>
+    </author>
+    <author>
+      <name>Anıl Arslan</name>
+    </author>
+    <author>
+      <name>Yunsu Kim</name>
+    </author>
+    <author>
+      <name>Joern Wuebker</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.20957v1</id>
+    <title>Tool Calling for Arabic LLMs: Data Strategies and Instruction Tuning</title>
+    <updated>2025-09-25T09:45:12Z</updated>
+    <link href="https://arxiv.org/abs/2509.20957v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.20957v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tool calling is a critical capability that allows Large Language Models (LLMs) to interact with external systems, significantly expanding their utility. However, research and resources for tool calling are predominantly English-centric, leaving a gap in our understanding of how to enable this functionality for other languages, such as Arabic. This paper investigates three key research questions: (1) the necessity of in-language (Arabic) tool-calling data versus relying on cross-lingual transfer, (2) the effect of general-purpose instruction tuning on tool-calling performance, and (3) the value of fine-tuning on specific, high-priority tools. To address these questions, we conduct extensive experiments using base and post-trained variants of an open-weight Arabic LLM. To enable this study, we bridge the resource gap by translating and adapting two open-source tool-calling datasets into Arabic. Our findings provide crucial insights into the optimal strategies for developing robust tool-augmented agents for Arabic.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-25T09:45:12Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <arxiv:journal_ref>ArabicNLP 2025</arxiv:journal_ref>
+    <author>
+      <name>Asim Ersoy</name>
+    </author>
+    <author>
+      <name>Enes Altinisik</name>
+    </author>
+    <author>
+      <name>Husrev Taha Sencar</name>
+    </author>
+    <author>
+      <name>Kareem Darwish</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.07982v1</id>
+    <title>$τ^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment</title>
+    <updated>2025-06-09T17:52:18Z</updated>
+    <link href="https://arxiv.org/abs/2506.07982v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.07982v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing benchmarks for conversational AI agents simulate single-control environments, where only the AI agent can use tools to interact with the world, while the user remains a passive information provider. This differs from real-world scenarios like technical support, where users need to actively participate in modifying the state of the (shared) world. In order to address this gap, we introduce $τ^2$-bench, with four key contributions:
+  1) A novel Telecom dual-control domain modeled as a Dec-POMDP, where both agent and user make use of tools to act in a shared, dynamic environment that tests both agent coordination and communication,
+  2) A compositional task generator that programmatically creates diverse, verifiable tasks from atomic components, ensuring domain coverage and controlled complexity,
+  3) A reliable user simulator tightly coupled with the environment, whose behavior is constrained by tools and observable states, improving simulation fidelity,
+  4) Fine-grained analysis of agent performance through multiple ablations including separating errors arising from reasoning vs communication/coordination.
+  In particular, our experiments show significant performance drops when agents shift from no-user to dual-control, highlighting the challenges of guiding users. Overall, $τ^2$-bench provides a controlled testbed for agents that must both reason effectively and guide user actions.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-09T17:52:18Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Victor Barres</name>
+    </author>
+    <author>
+      <name>Honghua Dong</name>
+    </author>
+    <author>
+      <name>Soham Ray</name>
+    </author>
+    <author>
+      <name>Xujie Si</name>
+    </author>
+    <author>
+      <name>Karthik Narasimhan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.16901v1</id>
+    <title>From Language to Action in Arabic: Reliable Structured Tool Calling via Data-Centric Fine-Tuning</title>
+    <updated>2026-03-04T12:27:27Z</updated>
+    <link href="https://arxiv.org/abs/2603.16901v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.16901v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Function-calling language models are essential for agentic AI systems that translate natural language into executable structured actions, yet existing models exhibit severe structural instability when applied to Arabic. We present AISA-AR-FunctionCall, a production-oriented Arabic function-calling framework built on a 270M-parameter FunctionGemma backbone and trained through systematic dataset auditing, schema repair, tool-aware prompt restructuring, and full-parameter supervised fine-tuning. On a held-out test set, fine-tuning reduces parse failures from 87\% to below 1\%, improves function name accuracy by more than eightfold, and substantially enhances argument alignment across dialects and domains. Error analysis reveals a transition from structural collapse to semantic misalignment, suggesting that serialization stability and decision-level reasoning are separable challenges. We further explore a reasoning-augmented LoRA variant that introduces explicit intermediate reasoning prior to tool invocation. All datasets and models are publicly released under the AISA framework.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-04T12:27:27Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Omer Nacar</name>
+    </author>
+    <author>
+      <name>Deema Alquffari</name>
+    </author>
+    <author>
+      <name>Saleh Alsharideh</name>
+    </author>
+    <author>
+      <name>Adeem AlOtaibi</name>
+    </author>
+    <author>
+      <name>Abdulaziz Alabdulkarim</name>
+    </author>
+    <author>
+      <name>Leen Alhazmi</name>
+    </author>
+    <author>
+      <name>Nada Alomar</name>
+    </author>
+    <author>
+      <name>Wareef Alzubaidi</name>
+    </author>
+    <author>
+      <name>Nada Alsultan</name>
+    </author>
+    <author>
+      <name>Ahmed Alrabghi</name>
+    </author>
+    <author>
+      <name>Demah Alhoshan</name>
+    </author>
+    <author>
+      <name>Rana Alsayyari</name>
+    </author>
+    <author>
+      <name>Hamed Alruwaili</name>
+    </author>
+    <author>
+      <name>Albaraa Jaafar</name>
+    </author>
+    <author>
+      <name>Khaled Alusmani</name>
+    </author>
+    <author>
+      <name>Abdulaziz Alsohimy</name>
+    </author>
+    <author>
+      <name>Munirah Alsubaie</name>
+    </author>
+    <author>
+      <name>Shahd Aldukhayil</name>
+    </author>
+    <author>
+      <name>Arwa Alali</name>
+    </author>
+    <author>
+      <name>Yazeed BinShihah</name>
+    </author>
+    <author>
+      <name>Razan Alsulaymi</name>
+    </author>
+    <author>
+      <name>Nourah Alhumaid</name>
+    </author>
+    <author>
+      <name>Razan Abdulsalam</name>
+    </author>
+    <author>
+      <name>Reem Alamoudi</name>
+    </author>
+    <author>
+      <name>Mohammed Alkhalifa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.28715v2</id>
+    <title>SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages</title>
+    <updated>2026-09-05T08:50:22Z</updated>
+    <link href="https://arxiv.org/abs/2606.28715v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.28715v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While AI development and evaluation for Southeast Asia (SEA) has grown rapidly, agent capabilities in regional languages are still poorly understood despite its importance to sovereign AI. To fill this gap, we introduce SEATauBench, the first agent-focused evaluation framework for SEA sovereign AI. It adapts Tau2-Bench to five languages---Mandarin, Vietnamese, Thai, Indonesian, and Filipino---and evaluates agents across progressively localized settings that vary the language of user-agent interaction, tool specifications, and task domains. Across three models, we find that English agent capabilities transfer reasonably well when only the conversation language changes, but quality and robustness degrade sharply as more task contexts are localized, with the largest losses in full domain adaptation. We also highlight the limits of English-only agent assessment for predicting agent capabilities in SEA languages. More broadly, SEATauBench provides a diagnostic benchmark and reusable adaptation pipeline for building reliable multilingual agents for linguistically diverse regions. Data and code can be accessed at github.com/SEACrowd/SEATauBench</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-27T03:44:00Z</published>
+    <arxiv:comment>EMNLP Findings 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>My Chiffon Nguyen</name>
+    </author>
+    <author>
+      <name>Aulia Adila</name>
+    </author>
+    <author>
+      <name>Saksorn Ruangtanusak</name>
+    </author>
+    <author>
+      <name>Kittiphat Leesombatwathana</name>
+    </author>
+    <author>
+      <name>Vissuta Gunawan Lim</name>
+    </author>
+    <author>
+      <name>Patomporn Payoungkhamdee</name>
+    </author>
+    <author>
+      <name>Samuel Cahyawijaya</name>
+    </author>
+    <arxiv:doi>10.18653/2026.findings-emnlp.502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.18653/2026.findings-emnlp.502" title="doi"/>
+  </entry>
+</feed>
