@@ -21,7 +21,7 @@ jobs:
           python scripts/drift_report.py
           git diff --exit-code eval/results.md eval/gate eval/drift.md paper/tables
       - name: Eval gate on the committed reference run
-        uses: Cavendish02/arabic-eval-gate@v1
+        uses: iam-kyuubi/arabic-eval-gate@v1
         with:
           predictions: eval/gate/retail__openai_gpt-oss-20b.jsonl
           metrics: exact

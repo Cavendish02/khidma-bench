@@ -26,7 +26,7 @@ configs:
 # khidma-bench
 
 A τ-bench-style benchmark for tool-using customer-service agents in **Gulf, Egyptian and MSA Arabic**.
-Code, harness and results: https://github.com/Cavendish02/khidma-bench
+Code, harness and results: https://github.com/iam-kyuubi/khidma-bench
 
 ## Contents
 

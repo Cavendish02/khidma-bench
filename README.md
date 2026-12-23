@@ -1,6 +1,6 @@
 # khidma-bench
 
-[![ci](https://github.com/Cavendish02/khidma-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Cavendish02/khidma-bench/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Cavendish02/khidma-bench)](https://github.com/Cavendish02/khidma-bench/releases) [![HF dataset](https://img.shields.io/badge/%F0%9F%A4%97-dataset-yellow)](https://huggingface.co/datasets/Kyuubi02/khidma-bench) [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-green)](DATA_LICENSE.md)
+[![ci](https://github.com/iam-kyuubi/khidma-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/iam-kyuubi/khidma-bench/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/iam-kyuubi/khidma-bench)](https://github.com/iam-kyuubi/khidma-bench/releases) [![HF dataset](https://img.shields.io/badge/%F0%9F%A4%97-dataset-yellow)](https://huggingface.co/datasets/Kyuubi02/khidma-bench) [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-green)](DATA_LICENSE.md)
 
 **Can an LLM agent finish a real customer-service task when the customer writes in Gulf or Egyptian Arabic, not textbook MSA?**
 
