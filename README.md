@@ -1,5 +1,7 @@
 # khidma-bench
 
+[![ci](https://github.com/Cavendish02/khidma-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Cavendish02/khidma-bench/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Cavendish02/khidma-bench)](https://github.com/Cavendish02/khidma-bench/releases) [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-green)](DATA_LICENSE.md)
+
 **Can an LLM agent finish a real customer-service task when the customer writes in Gulf or Egyptian Arabic, not textbook MSA?**
 
 khidma-bench (خدمة = service) is an open benchmark in the τ-bench style:
